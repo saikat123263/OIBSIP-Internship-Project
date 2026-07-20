@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech - Modern SaaS Platform</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --secondary: #06B6D4;
+      --secondary-hover: #0891B2;
+      --accent: #F59E0B;
+      --background: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --white: #FFFFFF;
+      --max-width: 1200px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      /* Modern Soft Shadows */
+      --shadow-sm: 0 2px 4px rgba(37, 99, 235, 0.04);
+      --shadow-md: 0 10px 20px -5px rgba(30, 41, 59, 0.08), 0 4px 6px -2px rgba(30, 41, 59, 0.04);
+      --shadow-lg: 0 20px 25px -5px rgba(30, 41, 59, 0.1), 0 10px 10px -5px rgba(30, 41, 59, 0.04);
+      --shadow-primary: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Standard Utility Classes */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background-color: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    /* Section Header Styling */
+    .section-header {
+      max-width: 650px;
+      margin: 0 auto 60px auto;
+    }
+
+    .section-header h2 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+      box-shadow: var(--shadow-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -3px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--text);
+      border: 2px solid rgba(30, 41, 59, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--background);
+      border-color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      transition: var(--transition);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    /* Brand Logo styling */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    /* Desktop Navigation List */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Pure CSS Hamburger Toggle Elements */
+    .menu-toggle {
+      display: none;
+    }
+
+    .menu-button {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1010;
+    }
+
+    .menu-button span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background-color: var(--text);
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    .hero {
+      position: relative;
+      background: radial-gradient(120% 120% at 50% 10%, #F8FAFC 60%, rgba(6, 182, 212, 0.1) 100%);
+      padding: 120px 0 100px 0;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-content h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Floating Abstract Vector Hero Image Area */
+    .hero-image-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-svg-wrapper {
+      width: 100%;
+      max-width: 500px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .features-section {
+      background-color: var(--white);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .feature-card {
+      background-color: var(--background);
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      border-radius: var(--radius-md);
+      padding: 40px 32px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+      background-color: var(--white);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(37, 99, 235, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin-bottom: 28px;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover .feature-icon-box {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .feature-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .about-section {
+      background-color: var(--background);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image {
+      width: 100%;
+      max-width: 520px;
+      justify-self: center;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-content h2 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    /* Multi-value bullet points in About */
+    .about-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .about-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .about-bullets svg {
+      color: var(--secondary);
+    }
+
+    .testimonials-section {
+      background-color: var(--white);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .testimonial-card {
+      background-color: var(--background);
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      border-radius: var(--radius-md);
+      padding: 36px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      background-color: var(--white);
+      border-color: rgba(37, 99, 235, 0.1);
+    }
+
+    .stars {
+      display: flex;
+      gap: 4px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .testimonial-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .user-details h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .user-details p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -40%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .cta-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-wrapper h2 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+
+    .cta-wrapper p {
+      font-size: 1.15rem;
+      color: rgba(248, 250, 252, 0.9);
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .btn-cta {
+      background-color: var(--white);
+      color: var(--primary);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      font-size: 1.1rem;
+      padding: 16px 36px;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--background);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      color: var(--primary-hover);
+    }
+
+    .footer {
+      background-color: var(--text);
+      color: #94A3B8;
+      padding: 80px 0 40px 0;
+      border-top: 1px solid #334155;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .logo {
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .footer-heading {
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #94A3B8;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+      padding-left: 5px;
+    }
+
+    .footer-contact-info li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .footer-contact-info svg {
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      background-color: #334155;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #334155;
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 1024px) {
+      .section-padding {
+        padding: 80px 0;
+      }
+      .hero-grid {
+        gap: 40px;
+      }
+      .hero-content h1 {
+        font-size: 3rem;
+      }
+      .features-grid {
+        gap: 24px;
+      }
+      .about-grid {
+        gap: 40px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Mobile Menu Toggle Implementation with CSS Checkbox Hack */
+      .menu-button {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: var(--surface);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 60px;
+        gap: 40px;
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        z-index: 999;
+      }
+
+      .nav-links a {
+        font-size: 1.2rem;
+        color: var(--text);
+      }
+
+      /* When checkmark is checked, side-drawer transitions into viewport */
+      .menu-toggle:checked ~ .nav-links {
+        left: 0;
+      }
+
+      /* Hamburger menu icon interaction effects */
+      .menu-toggle:checked ~ .menu-button span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+      .menu-toggle:checked ~ .menu-button span:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle:checked ~ .menu-button span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      /* Sections responsiveness */
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+      }
+
+      .hero-content {
+        margin: 0 auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .about-image {
+        order: -1;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .cta-wrapper h2 {
+        font-size: 2.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2.25rem;
+      }
+      
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .section-header h2 {
+        font-size: 1.75rem;
+      }
+
+      .about-bullets {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation Bar Section -->
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="#home" class="logo" aria-label="NovaTech Homepage">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        NovaTech
+      </a>
+
+      <!-- Pure CSS burger menu checkbox hack -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      
+      <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#cta" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem; color: #fff;">Get Started</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">Next-Gen SaaS Platform</span>
+        <h1>Powering the Future of <span>Tech Innovation</span></h1>
+        <p>Streamline your business workflows, secure cloud deployments, and accelerate organizational growth with NovaTech’s dynamic cloud ecosystem.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary">Get Started Free</a>
+          <a href="#features" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-image-container">
+        <!-- Elegant CSS-animated custom SVG to represent a high-tech dashboard/workspace -->
+        <svg class="hero-svg-wrapper" viewBox="0 0 500 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background grids and nodes -->
+          <rect x="10" y="10" width="480" height="430" rx="20" fill="#FFFFFF" filter="drop-shadow(0px 20px 40px rgba(15, 23, 42, 0.08))"/>
+          <rect x="30" y="30" width="440" height="40" rx="8" fill="#F1F5F9"/>
+          <!-- Window controls -->
+          <circle cx="50" cy="50" r="6" fill="#EF4444"/>
+          <circle cx="70" cy="50" r="6" fill="#F59E0B"/>
+          <circle cx="90" cy="50" r="6" fill="#10B981"/>
+          
+          <!-- Content layout -->
+          <!-- Chart visualization bar 1 -->
+          <rect x="30" y="90" width="280" height="150" rx="12" fill="#EFF6FF"/>
+          <path d="M50 200 L100 150 L150 170 L200 120 L250 140 L290 105" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="290" cy="105" r="5" fill="#2563EB"/>
+          
+          <!-- Activity Panel -->
+          <rect x="330" y="90" width="140" height="150" rx="12" fill="#F0FDFA"/>
+          <circle cx="400" cy="140" r="30" fill="none" stroke="#06B6D4" stroke-width="6"/>
+          <path d="M400 110 A30 30 0 0 1 430 140" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+          <text x="400" y="145" font-family="'Poppins', sans-serif" font-weight="700" font-size="12" fill="#0F766E" text-anchor="middle">80%</text>
+          
+          <!-- Features list mockup inside panel -->
+          <rect x="30" y="260" width="440" height="50" rx="8" fill="#F8FAFC"/>
+          <circle cx="60" cy="285" r="12" fill="#2563EB" fill-opacity="0.1"/>
+          <path d="M56 285 L59 288 L65 282" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+          <rect x="90" y="275" width="220" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="90" y="288" width="120" height="6" rx="3" fill="#F1F5F9"/>
+
+          <rect x="30" y="325" width="440" height="50" rx="8" fill="#F8FAFC"/>
+          <circle cx="60" cy="350" r="12" fill="#06B6D4" fill-opacity="0.1"/>
+          <path d="M56 350 L59 353 L65 347" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+          <rect x="90" y="340" width="180" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="90" y="353" width="140" height="6" rx="3" fill="#F1F5F9"/>
+
+          <rect x="30" y="390" width="440" height="30" rx="8" fill="#F8FAFC"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="badge">Exceptional Value</span>
+        <h2>Designed to Empower Your Modern Workflows</h2>
+        <p>Explore high-impact capabilities engineered specifically for performance, scalability, and absolute security.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1: Fast Performance -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </div>
+          <h3>Fast Performance</h3>
+          <p>Get lightning-fast compile and response times built on globally optimized edge nodes designed to eliminate latency issues completely.</p>
+        </div>
+
+        <!-- Feature 2: Secure Platform -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3>Secure Platform</h3>
+          <p>Sleep soundly knowing that top-tier end-to-end encryption protocols and modern compliance architectures safeguard your operational data.</p>
+        </div>
+
+        <!-- Feature 3: 24/7 Support -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </div>
+          <h3>24/7 Support</h3>
+          <p>Access our committed global tech response team any hour of the day to confidently troubleshoot and optimize platform operations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section section-padding">
+    <div class="container about-grid">
+      <div class="about-image-wrapper">
+        <!-- Interactive vector depicting team collaborations and cloud services -->
+        <svg class="about-image" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="background-color: var(--surface); padding: 20px;">
+          <rect width="500" height="400" fill="white" rx="12"/>
+          <circle cx="250" cy="200" r="120" fill="#F0FDFA"/>
+          <circle cx="250" cy="200" r="80" fill="#EFF6FF"/>
+          
+          <!-- Cloud Graphic -->
+          <path d="M220 220 A 25 25 0 0 1 245 195 A 35 35 0 0 1 300 190 A 25 25 0 0 1 305 220 L 220 220 Z" fill="#2563EB"/>
+          
+          <!-- Connected Nodes -->
+          <line x1="250" y1="200" x2="160" y2="120" stroke="#06B6D4" stroke-width="2" stroke-dasharray="4"/>
+          <line x1="250" y1="200" x2="350" y2="130" stroke="#06B6D4" stroke-width="2" stroke-dasharray="4"/>
+          <line x1="250" y1="200" x2="250" y2="310" stroke="#06B6D4" stroke-width="2" stroke-dasharray="4"/>
+          
+          <circle cx="160" cy="120" r="24" fill="#06B6D4"/>
+          <circle cx="350" cy="130" r="30" fill="#F59E0B"/>
+          <circle cx="250" cy="310" r="20" fill="#2563EB"/>
+          
+          <!-- Icons in circles -->
+          <!-- Laptop inside orange circle -->
+          <rect x="338" y="122" width="24" height="14" rx="2" fill="white"/>
+          <line x1="334" y1="138" x2="366" y2="138" stroke="white" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="about-content">
+        <span class="badge">Who We Are</span>
+        <h2>Empowering teams to ship products faster and safer</h2>
+        <p>NovaTech was founded with the vision to break down technology barriers for developers and organizations. We build tools that make cloud resource orchestration intuitive, automated, and secure.</p>
+        <p>Whether you're a scaling startup or a large enterprise, our products conform to your operational models, delivering a refined user experience without compromises.</p>
+        
+        <ul class="about-bullets">
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Industry Standards Compliance
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Zero-Trust Network Access
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Modular Integration Layers
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Automated Scalability
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="testimonials-section section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="badge">Client Praise</span>
+        <h2>What Our Partners Say About Us</h2>
+        <p>Read true feedback and stories from leading technical personnel leveraging NovaTech services to scale operations.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">
+              <!-- Inline SVGs for elegant gold star ratings -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <p class="testimonial-text">"NovaTech completely revolutionized our data pipeline operations. The setup process took a fraction of the time we originally estimated, and our system's speed increased by 40%."</p>
+          </div>
+          <div class="user-profile">
+            <!-- Custom Dynamic SVG Avatar for fallback-free elegant design -->
+            <svg class="user-avatar" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="50" fill="#2563EB"/>
+              <circle cx="50" cy="40" r="20" fill="#FFFFFF"/>
+              <path d="M20 80 C 20 60, 80 60, 80 80" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="user-details">
+              <h4>Sarah Jenkins</h4>
+              <p>CTO, CloudScale Inc.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <p class="testimonial-text">"Security is of paramount importance for our clients. NovaTech provided advanced out-of-the-box data compliance protocols that immediately streamlined our global audits."</p>
+          </div>
+          <div class="user-profile">
+            <svg class="user-avatar" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="50" fill="#06B6D4"/>
+              <circle cx="50" cy="40" r="20" fill="#FFFFFF"/>
+              <path d="M20 80 C 20 60, 80 60, 80 80" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="user-details">
+              <h4>Marcus Aurelius</h4>
+              <p>Head of Devops, FinSecure</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <p class="testimonial-text">"The around-the-clock developer support is absolutely second-to-none. They didn't just answer our technical questions, they actively helped us audit our network endpoints."</p>
+          </div>
+          <div class="user-profile">
+            <svg class="user-avatar" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="50" fill="#F59E0B"/>
+              <circle cx="50" cy="40" r="20" fill="#FFFFFF"/>
+              <path d="M20 80 C 20 60, 80 60, 80 80" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="user-details">
+              <h4>Emily Zhao</h4>
+              <p>Engineering Director, VeloPay</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call To Action (CTA) Section -->
+  <section id="cta" class="cta-section">
+    <div class="container">
+      <div class="cta-wrapper">
+        <h2>Ready to Scale Your Systems Securely?</h2>
+        <p>Unlock robust performance diagnostics, secure infrastructure environments, and seamless modern integrations today with our zero-risk trial system.</p>
+        <a href="#home" class="btn btn-cta">Start Free Trial</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <div class="logo-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            NovaTech
+          </a>
+          <p>Delivering modern, enterprise-ready orchestration and infrastructure tooling designed for elite technical organizations worldwide.</p>
+          <div class="social-links">
+            <a href="#home" class="social-btn" aria-label="NovaTech on Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/saikat-maity-305002313/" class="social-btn" aria-label="NovaTech on LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://github.com/saikat123263" class="social-btn" aria-label="NovaTech on GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="footer-heading">Company</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#features">Platform Features</a></li>
+            <li><a href="#testimonials">Client Testimonials</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h3 class="footer-heading">Product Support</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Developer Docs</a></li>
+            <li><a href="#home">Security Policy</a></li>
+            <li><a href="#home">Terms of Service</a></li>
+            <li><a href="#home">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h3 class="footer-heading">Get in Touch</h3>
+          <ul class="footer-contact-info">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>support@novatech.io</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>+1 (555) 019-2834</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>100 Pine Street, San Francisco, CA</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 NovaTech Inc. All rights reserved.</p>
+        <p>Engineered with excellence for global systems.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
