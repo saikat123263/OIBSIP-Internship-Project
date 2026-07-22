@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Temperature Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Prevent scrolling, 3D canvas covers everything */
+            background-color: #050510;
+            color: #ffffff;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+        }
+
+        /* Glassmorphism UI */
+        .glass-panel {
+            background: rgba(20, 25, 35, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Hide number input spinners */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Custom Input styling for dark theme */
+        .custom-input {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .custom-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+            outline: none;
+        }
+        .custom-input.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .error-shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Custom Scrollbar for results if it gets too long */
+        .results-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .results-scroll::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1); 
+        }
+        .results-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2); 
+            border-radius: 10px;
+        }
+        .results-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.4); 
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6 relative">
+
+    <!-- 3D Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Main UI Container -->
+    <main class="glass-panel rounded-3xl w-full max-w-md p-6 sm:p-8 relative z-10 transition-all duration-300">
+        
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-400 text-white mb-4 shadow-[0_0_20px_rgba(56,189,248,0.4)] transform transition-transform hover:rotate-6 duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" style="display:none;" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" style="display:none;"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v2m0 0a2 2 0 100 4 2 2 0 000-4zm0-2V6a2 2 0 10-4 0v6m4 0a2 2 0 10-4 0"/>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Temp 3D</h1>
+            <p class="text-sm text-gray-400 mt-2 font-medium tracking-wide">Enter a value to ignite the core</p>
+        </div>
+
+        <form id="converter-form" class="space-y-6" novalidate>
+            <!-- Input Section -->
+            <div class="group">
+                <label for="temp-input" class="block text-sm font-semibold text-gray-300 mb-2 uppercase tracking-wider text-xs">Temperature Value</label>
+                <div class="relative">
+                    <input type="number" id="temp-input" name="temp-input" 
+                           class="custom-input w-full pl-5 pr-12 py-4 rounded-xl text-2xl font-bold placeholder-gray-600"
+                           placeholder="0.0" required step="any">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                    </div>
+                </div>
+                <!-- Error Message -->
+                <div id="error-message" class="mt-3 text-sm text-red-400 hidden flex items-center font-medium bg-red-900/30 p-3 rounded-lg border border-red-500/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Unit Selection -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-300 mb-3 uppercase tracking-wider text-xs">From Unit</label>
+                <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                    <label class="cursor-pointer group relative">
+                        <input type="radio" name="input-unit" value="C" class="peer sr-only" checked>
+                        <div class="text-center py-3 px-1 rounded-xl border border-gray-600 bg-gray-800/50 hover:bg-gray-700/50 peer-checked:border-cyan-400 peer-checked:bg-cyan-900/30 peer-checked:shadow-[0_0_15px_rgba(34,211,238,0.2)] transition-all duration-200">
+                            <span class="block font-bold text-gray-300 peer-checked:text-cyan-400 text-sm sm:text-base">Celsius</span>
+                            <span class="text-xs font-medium text-gray-500 peer-checked:text-cyan-300 block mt-1">°C</span>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer group relative">
+                        <input type="radio" name="input-unit" value="F" class="peer sr-only">
+                        <div class="text-center py-3 px-1 rounded-xl border border-gray-600 bg-gray-800/50 hover:bg-gray-700/50 peer-checked:border-orange-400 peer-checked:bg-orange-900/30 peer-checked:shadow-[0_0_15px_rgba(251,146,60,0.2)] transition-all duration-200">
+                            <span class="block font-bold text-gray-300 peer-checked:text-orange-400 text-sm sm:text-base">Fahrenheit</span>
+                            <span class="text-xs font-medium text-gray-500 peer-checked:text-orange-300 block mt-1">°F</span>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer group relative">
+                        <input type="radio" name="input-unit" value="K" class="peer sr-only">
+                        <div class="text-center py-3 px-1 rounded-xl border border-gray-600 bg-gray-800/50 hover:bg-gray-700/50 peer-checked:border-purple-400 peer-checked:bg-purple-900/30 peer-checked:shadow-[0_0_15px_rgba(192,132,252,0.2)] transition-all duration-200">
+                            <span class="block font-bold text-gray-300 peer-checked:text-purple-400 text-sm sm:text-base">Kelvin</span>
+                            <span class="text-xs font-medium text-gray-500 peer-checked:text-purple-300 block mt-1">K</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" id="convert-btn"
+                    class="w-full bg-white text-gray-900 hover:bg-gray-100 font-bold text-lg py-4 px-4 rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 active:scale-95 focus:outline-none focus:ring-4 focus:ring-gray-400 mt-2 flex justify-center items-center gap-2 relative overflow-hidden group">
+                <span class="relative z-10">Convert & Visualize</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 relative z-10 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </button>
+        </form>
+
+        <!-- Results Section (Hidden initially) -->
+        <div id="results-container" class="mt-6 hidden opacity-0 max-h-64 overflow-y-auto results-scroll pr-1">
+            <div class="relative py-4">
+                <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div class="w-full border-t border-gray-700"></div>
+                </div>
+                <div class="relative flex justify-center">
+                    <span class="px-4 bg-[#141923] text-xs text-gray-400 font-bold uppercase tracking-widest rounded-full">Results</span>
+                </div>
+            </div>
+
+            <div class="space-y-3 mt-2" id="results-list">
+                <!-- Result items injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- 3D SCENE SETUP (THREE.JS) ---
+        let scene, camera, renderer;
+        let coreMesh, particlesMesh;
+        let targetColor = new THREE.Color(0x22d3ee); // Default Cyan (Neutral/Cool)
+        let currentColor = new THREE.Color(0x22d3ee);
+        let rotationSpeed = 0.005;
+        let targetRotationSpeed = 0.005;
+        let particleSpeed = 0.001;
+        let targetParticleSpeed = 0.001;
+
+        // Mouse interaction for parallax effect
+        let mouseX = 0;
+        let mouseY = 0;
+        let windowHalfX = window.innerWidth / 2;
+        let windowHalfY = window.innerHeight / 2;
+
+        function init3D() {
+            // Scene
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x050510, 0.02);
+
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 30;
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // optimize performance
+
+            // --- Central Core (Torus Knot) ---
+            const coreGeometry = new THREE.TorusKnotGeometry(8, 2.5, 128, 32);
+            // Using MeshPhysicalMaterial for a nice metallic/glassy responsive look
+            const coreMaterial = new THREE.MeshPhysicalMaterial({ 
+                color: currentColor,
+                metalness: 0.8,
+                roughness: 0.2,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.1,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.8
+            });
+            coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
+            scene.add(coreMesh);
+
+            // Inner solid core to hide the wireframe backface a bit and add depth
+            const innerGeometry = new THREE.SphereGeometry(6, 32, 32);
+            const innerMaterial = new THREE.MeshStandardMaterial({
+                color: 0x111111,
+                roughness: 0.9,
+                metalness: 0.1
+            });
+            const innerMesh = new THREE.Mesh(innerGeometry, innerMaterial);
+            coreMesh.add(innerMesh); // Bind to main core
+
+            // --- Particles ---
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 1500;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for(let i = 0; i < particlesCount * 3; i++) {
+                // Spread particles randomly in a large area
+                posArray[i] = (Math.random() - 0.5) * 100;
+            }
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.15,
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.AdditiveBlending
+            });
+            particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // --- Lighting ---
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+            scene.add(ambientLight);
+
+            const pointLight = new THREE.PointLight(0xffffff, 1.5, 100);
+            pointLight.position.set(20, 20, 20);
+            scene.add(pointLight);
+            
+            const pointLight2 = new THREE.PointLight(0xffffff, 1, 100);
+            pointLight2.position.set(-20, -20, 20);
+            scene.add(pointLight2);
+
+            // Core Light (glows inside the knot)
+            const coreLight = new THREE.PointLight(currentColor, 2, 50);
+            scene.add(coreLight);
+            
+            // Expose coreLight to update its color later
+            scene.userData.coreLight = coreLight;
+
+            // Events
+            document.addEventListener('mousemove', onDocumentMouseMove);
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function onDocumentMouseMove(event) {
+            mouseX = (event.clientX - windowHalfX) * 0.05;
+            mouseY = (event.clientY - windowHalfY) * 0.05;
+        }
+
+        function onWindowResize() {
+            windowHalfX = window.innerWidth / 2;
+            windowHalfY = window.innerHeight / 2;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+
+            // Interpolate colors and speeds smoothly for transitions
+            currentColor.lerp(targetColor, 0.02);
+            coreMesh.material.color.copy(currentColor);
+            scene.userData.coreLight.color.copy(currentColor);
+            particlesMesh.material.color.copy(currentColor);
+
+            rotationSpeed += (targetRotationSpeed - rotationSpeed) * 0.02;
+            particleSpeed += (targetParticleSpeed - particleSpeed) * 0.02;
+
+            // Rotate core
+            coreMesh.rotation.x += rotationSpeed;
+            coreMesh.rotation.y += rotationSpeed * 0.8;
+
+            // Rotate particles
+            particlesMesh.rotation.y += particleSpeed;
+            particlesMesh.rotation.x += particleSpeed * 0.5;
+
+            // Parallax camera movement
+            camera.position.x += (mouseX - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+        }
+
+        // Function to update 3D scene based on Celsius temperature
+        function updateSceneState(celsiusValue) {
+            if (celsiusValue <= 0) {
+                // Freezing: Icy Blue, Slow, calm
+                targetColor.setHex(0x0088ff); // Deep Ice Blue
+                targetRotationSpeed = 0.002;
+                targetParticleSpeed = 0.0005;
+            } else if (celsiusValue > 0 && celsiusValue < 30) {
+                // Mild: Cyan/Green, moderate speed
+                targetColor.setHex(0x22aa66); // Minty Green
+                targetRotationSpeed = 0.005;
+                targetParticleSpeed = 0.001;
+            } else if (celsiusValue >= 30 && celsiusValue < 60) {
+                // Hot: Orange, faster
+                targetColor.setHex(0xffaa00); // Orange
+                targetRotationSpeed = 0.015;
+                targetParticleSpeed = 0.003;
+            } else {
+                // Extreme Heat (>= 60): Fire Red, frantic
+                targetColor.setHex(0xff2200); // Red
+                targetRotationSpeed = 0.03;
+                targetParticleSpeed = 0.008;
+            }
+        }
+
+        // --- TEMPERATURE CONVERTER LOGIC (Vanilla JS) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start 3D environment
+            init3D();
+            animate3D();
+
+            const form = document.getElementById('converter-form');
+            const inputField = document.getElementById('temp-input');
+            const errorContainer = document.getElementById('error-message');
+            const errorText = errorContainer.querySelector('span');
+            const unitRadios = document.querySelectorAll('input[name="input-unit"]');
+            const resultsContainer = document.getElementById('results-container');
+            const resultsList = document.getElementById('results-list');
+            const convertBtn = document.getElementById('convert-btn');
+
+            // Absolute zero constants for validation
+            const ABS_ZERO = { 'C': -273.15, 'F': -459.67, 'K': 0 };
+
+            // UI Symbols & Colors
+            const unitData = {
+                'C': { symbol: '°C', name: 'Celsius', color: 'text-cyan-400', bg: 'bg-cyan-900/30', border: 'border-cyan-500/30' },
+                'F': { symbol: '°F', name: 'Fahrenheit', color: 'text-orange-400', bg: 'bg-orange-900/30', border: 'border-orange-500/30' },
+                'K': { symbol: 'K', name: 'Kelvin', color: 'text-purple-400', bg: 'bg-purple-900/30', border: 'border-purple-500/30' }
+            };
+
+            // Conversion Formulas
+            const converters = {
+                'C': {
+                    'F': (c) => (c * 9/5) + 32,
+                    'K': (c) => c + 273.15,
+                    toC: (c) => c // identity for 3d logic
+                },
+                'F': {
+                    'C': (f) => (f - 32) * 5/9,
+                    'K': (f) => (f - 32) * 5/9 + 273.15,
+                    toC: (f) => (f - 32) * 5/9
+                },
+                'K': {
+                    'C': (k) => k - 273.15,
+                    'F': (k) => (k - 273.15) * 9/5 + 32,
+                    toC: (k) => k - 273.15
+                }
+            };
+
+            function updateValidationRules() {
+                const selectedUnit = document.querySelector('input[name="input-unit"]:checked').value;
+                inputField.min = ABS_ZERO[selectedUnit];
+                inputField.setCustomValidity(''); // Reset custom state
+            }
+
+            unitRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    updateValidationRules();
+                    
+                    // UI Feedback on change
+                    const parentLabel = radio.closest('label').querySelector('div');
+                    parentLabel.style.transform = 'scale(0.95)';
+                    setTimeout(() => parentLabel.style.transform = 'scale(1)', 150);
+
+                    if (inputField.value !== '') {
+                        if (validateInput(false)) performConversion();
+                    } else {
+                        resetUI();
+                        // Reset 3D to neutral cyan if empty
+                        targetColor.setHex(0x22d3ee); 
+                        targetRotationSpeed = 0.005;
+                        targetParticleSpeed = 0.001;
+                    }
+                });
+            });
+
+            // Initialize rules on load
+            updateValidationRules();
+
+            function resetUI() {
+                errorContainer.classList.add('hidden');
+                inputField.classList.remove('error', 'error-shake');
+                resultsContainer.classList.add('hidden');
+                resultsContainer.classList.remove('fade-in');
+            }
+
+            function validateInput(showShake = false) {
+                const valStr = inputField.value;
+                const valNum = parseFloat(valStr);
+                const selectedUnit = document.querySelector('input[name="input-unit"]:checked').value;
+                
+                let isValid = true;
+                let errorMessage = '';
+
+                inputField.setCustomValidity('');
+
+                if (valStr.trim() === '') {
+                    isValid = false;
+                    errorMessage = 'Please enter a temperature.';
+                    inputField.setCustomValidity('Value missing'); 
+                } else if (isNaN(valNum)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid numeric value.';
+                    inputField.setCustomValidity('Bad input');
+                } else if (valNum < ABS_ZERO[selectedUnit]) {
+                    isValid = false;
+                    errorMessage = `Absolute Zero Error: Cannot be below ${ABS_ZERO[selectedUnit]}${unitData[selectedUnit].symbol}.`;
+                    inputField.setCustomValidity(errorMessage);
+                }
+
+                if (!isValid) {
+                    errorText.textContent = errorMessage;
+                    errorContainer.classList.remove('hidden');
+                    inputField.classList.add('error');
+                    
+                    if (showShake) {
+                        inputField.classList.remove('error-shake');
+                        void inputField.offsetWidth; // Reflow hack
+                        inputField.classList.add('error-shake');
+                    }
+                    
+                    resultsContainer.classList.add('hidden');
+                    resultsContainer.classList.remove('fade-in');
+                } else {
+                    resetUI();
+                }
+
+                return inputField.checkValidity();
+            }
+
+            inputField.addEventListener('input', () => validateInput(false));
+
+            function performConversion() {
+                const valNum = parseFloat(inputField.value);
+                const fromUnit = document.querySelector('input[name="input-unit"]:checked').value;
+                
+                // 1. Calculate Celsius to update the 3D visual state
+                const celsiusValue = converters[fromUnit].toC(valNum);
+                updateSceneState(celsiusValue);
+
+                resultsList.innerHTML = ''; // Clear old results
+
+                // Get target units to display (all except the one being input)
+                const targets = Object.keys(converters[fromUnit]).filter(k => k !== 'toC');
+
+                targets.forEach((toUnit, index) => {
+                    const convertedValue = converters[fromUnit][toUnit](valNum);
+                    
+                    // Format to 2 decimal places max, avoiding unnecessary .00
+                    const formattedValue = Number.isInteger(convertedValue) 
+                        ? convertedValue 
+                        : parseFloat(convertedValue.toFixed(2));
+                    
+                    const uiInfo = unitData[toUnit];
+                    const animationDelay = index * 100; 
+
+                    const resultHtml = `
+                        <div class="flex items-center justify-between p-4 ${uiInfo.bg} rounded-xl border ${uiInfo.border} opacity-0 translate-y-4" 
+                             style="animation: fadeIn 0.4s ease-out forwards ${animationDelay}ms;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold bg-black/40 ${uiInfo.color} border border-white/10 shadow-inner">
+                                    ${uiInfo.symbol}
+                                </div>
+                                <span class="text-gray-300 font-semibold text-sm sm:text-base">${uiInfo.name}</span>
+                            </div>
+                            <div class="flex items-baseline gap-1 text-right">
+                                <span class="text-xl sm:text-2xl font-black ${uiInfo.color} tracking-tight truncate max-w-[120px] sm:max-w-[150px]" title="${formattedValue}">${formattedValue}</span>
+                            </div>
+                        </div>
+                    `;
+                    resultsList.insertAdjacentHTML('beforeend', resultHtml);
+                });
+
+                // Display the container
+                resultsContainer.classList.remove('hidden');
+                resultsContainer.classList.remove('fade-in');
+                void resultsContainer.offsetWidth; // trigger reflow
+                resultsContainer.classList.add('fade-in');
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); 
+                
+                // Button click effect
+                convertBtn.classList.add('scale-95');
+                setTimeout(() => convertBtn.classList.remove('scale-95'), 150);
+
+                if (validateInput(true)) {
+                    performConversion();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
